@@ -1,0 +1,9 @@
+name = "plan-medicina-api"
+main = "index.js"
+compatibility_date = "2024-09-01"
+
+# Se completa con el id que devuelve: npx wrangler d1 create plan-medicina
+[[d1_databases]]
+binding = "DB"
+database_name = "plan-medicina"
+database_id = "REEMPLAZAR-CON-EL-ID-DE-D1"
