@@ -11,7 +11,9 @@
 :root { --navy: #1f3a5f; --verde: #8dc63f; --gris: #eeeeee; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #333; background: #fff; }
+body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: #333; background-color: #fbfbf7;
+  background-image: radial-gradient(rgba(31,58,95,.08) 1px, transparent 1.2px);
+  background-size: 22px 22px; overflow-x: hidden; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 60px; }
 .cab h1 { color: var(--verde); font-size: clamp(2rem, 5vw, 3rem); margin: 0; letter-spacing: .02em; }
 .sub { color: #888; font-style: italic; margin: 4px 0 18px; }
@@ -19,23 +21,12 @@ body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; c
 button.pri { background: var(--navy); color: #fff; }
 form label { display: block; margin: 10px 0; font-size: .9rem; color: #555; }
 input, select { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
-.nueva { background: var(--gris); border-radius: 14px; padding: 16px 20px; max-width: 460px; margin-bottom: 24px; }
-.nueva h2 { margin: 0 0 4px; color: var(--navy); font-size: 1.1rem; }
-.fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.ficha { background: var(--gris); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.ficha-abrir { all: unset; cursor: pointer; display: block; }
-.ficha h2 { margin: 0; color: var(--navy); }
-.ficha .sub { margin: 2px 0 10px; }
-.ficha .btn { align-self: flex-start; font-size: .8rem; padding: 5px 12px; }
 .anio-foot { font-size: .85rem; color: #666; margin: 6px 4px 0; }
-.barra { height: 10px; background: #e0e0e0; border-radius: 99px; overflow: hidden; margin: 6px 0; }
-.barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--verde), #1ea5dc); }
-.respaldo { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
-.resumen { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 6px; }
-.resumen div { background: var(--gris); border-radius: 14px; padding: 12px 18px; min-width: 150px; font-size: .85rem; color: #666; }
+.resumen { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 18px 0 6px; }
+.resumen div { background: var(--gris); border-radius: 14px; padding: 12px 18px; min-width: 170px; font-size: .85rem; color: #666; text-align: center; }
 .resumen b { display: block; font-size: 1.6rem; color: var(--navy); }
 .anios { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 22px; margin-top: 22px; }
-.anio-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.anio-head { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; }
 .pill-anio { background: var(--navy); color: #fff; border-radius: 999px; padding: 5px 18px; font-weight: 700; font-size: .95rem; }
 .ciclo { color: #888; font-style: italic; font-size: .85rem; }
 .panel { background: var(--gris); border-radius: 14px; padding: 10px 12px; }
@@ -52,10 +43,10 @@ input, select { display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
 .materia.aprobada .txt { text-decoration: line-through; text-decoration-thickness: 2px; }
 .internado { border: 2px solid var(--verde); border-radius: 18px; padding: 6px 8px; margin: 8px 0; background: #fff; }
 .int-titulo { font-weight: 700; padding: 4px 8px 0; font-size: .9rem; }
-.leyenda { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 14px; }
+.leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 30px 0 14px; }
 .leg { border: 2px solid var(--c); border-radius: 999px; padding: 4px 14px; font-size: .85rem; }
 .optativas { background: var(--navy); color: #fff; border-radius: 14px; padding: 16px 22px; }
-.optativas h3 { margin: 0 0 8px; font-size: 1rem; letter-spacing: .04em; }
+.optativas h3 { margin: 0 0 8px; font-size: 1rem; letter-spacing: .04em; text-align: center; }
 .optativas ul { margin: 0; padding-left: 18px; columns: 2; font-size: .85rem; line-height: 1.7; }
 dialog { border: none; border-radius: 16px; padding: 22px 24px; width: min(420px, 92vw); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
 dialog::backdrop { background: rgba(0,0,0,.35); }
@@ -78,29 +69,34 @@ dialog h3 { margin: 0 0 8px; color: var(--navy); }
 @keyframes brillo { to { background-position: 200% 0; } }
 @keyframes crecer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes latido { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: none; } }
+@keyframes deriva { from { transform: translate3d(-2%, -1%, 0) rotate(0deg); } to { transform: translate3d(2%, 2%, 0) rotate(4deg); } }
 html { scroll-behavior: smooth; }
 body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 6px; z-index: 60;
   background: linear-gradient(90deg, #6a3d9a, #c8398f, #1ea5dc, #8dc63f, #6a3d9a);
   background-size: 200% 100%; animation: brillo 8s linear infinite; }
-.cab h1 { background: linear-gradient(90deg, #8dc63f, #1ea5dc, #c8398f, #8dc63f); background-size: 250% auto;
+body::after { content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 15% 20%, rgba(141,198,63,.22), transparent 70%),
+    radial-gradient(35% 30% at 85% 15%, rgba(30,165,220,.20), transparent 70%),
+    radial-gradient(40% 35% at 80% 85%, rgba(200,57,143,.16), transparent 70%),
+    radial-gradient(35% 30% at 20% 90%, rgba(106,61,154,.14), transparent 70%);
+  animation: deriva 24s ease-in-out infinite alternate; }
+.cab h1, .hero h1 { background: linear-gradient(90deg, #8dc63f, #1ea5dc, #c8398f, #8dc63f); background-size: 250% auto;
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 7s linear infinite; }
-.btn, button.pri, .materia, .ficha, .resumen div, .pill-anio { transition: transform .2s ease, background-color .35s ease, color .35s ease, box-shadow .25s ease; }
+h1, h2, .resumen b, .pill-anio { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+.btn, button.pri, .materia, .resumen div, .pill-anio { transition: transform .2s ease, background-color .35s ease, color .35s ease, box-shadow .25s ease; }
 .btn:hover { background: var(--navy); color: #fff; }
 button.pri:hover { filter: brightness(1.15); }
 .btn:active, button.pri:active, .materia:active { transform: scale(.97); }
 .materia:hover { transform: translateX(4px); box-shadow: 0 4px 12px rgba(31,58,95,.12); }
 .materia.aprobada:hover { box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 .materia.recien { animation: latido .5s ease; }
-.ficha:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(31,58,95,.14); }
 .resumen div:hover { transform: translateY(-2px); }
 .anio:hover .pill-anio { transform: scale(1.06); }
-.barra span { transform-origin: left center; background-size: 200% 100%;
-  animation: crecer 1.1s cubic-bezier(.2,.8,.2,1), brillo 3s linear infinite; }
 #festejo { animation: fundido .3s both; }
 dialog[open] { animation: pop .3s cubic-bezier(.2,.8,.2,1); }
 dialog[open]::backdrop { animation: fundido .3s both; }
-.entrar .cab, .entrar .nueva, .entrar .respaldo { animation: subir .55s cubic-bezier(.2,.8,.2,1) backwards; }
-.entrar .ficha { animation: subir .5s cubic-bezier(.2,.8,.2,1) backwards; }
+.entrar .cab, .entrar .hero, .entrar .nueva, .entrar .login { animation: subir .55s cubic-bezier(.2,.8,.2,1) backwards; }
 .entrar .resumen > div { animation: subir .5s cubic-bezier(.2,.8,.2,1) backwards; }
 .entrar .resumen > div:nth-child(2) { animation-delay: .06s; }
 .entrar .resumen > div:nth-child(3) { animation-delay: .12s; }
@@ -111,81 +107,47 @@ dialog[open]::backdrop { animation: fundido .3s both; }
 .entrar .anio:nth-child(4) { animation-delay: .24s; }
 .entrar .anio:nth-child(5) { animation-delay: .32s; }
 .entrar .anio:nth-child(6) { animation-delay: .4s; }
-/* ---------- tipografía y portada ---------- */
-body { font-family: "DM Sans", system-ui, sans-serif; }
-h1, h2, .resumen b, .pill-anio, .aro span { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
-.entrar .hero { animation: subir .6s cubic-bezier(.2,.8,.2,1) backwards; }
-.hero { padding: 10px 0 26px; }
-.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; line-height: .95; margin: 0; letter-spacing: -.02em;
-  background: linear-gradient(90deg, #8dc63f, #1ea5dc, #c8398f, #8dc63f); background-size: 250% auto;
-  -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 7s linear infinite; }
+.barra { height: 10px; background: #e0e0e0; border-radius: 99px; overflow: hidden; margin: 6px 0; }
+.barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--verde), #1ea5dc); transform-origin: left center; background-size: 200% 100%;
+  animation: crecer 1.1s cubic-bezier(.2,.8,.2,1), brillo 3s linear infinite; }
+
+/* ---------- portada y acceso ---------- */
+.hero { text-align: center; padding: 10px 0 26px; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; line-height: .95; margin: 0; letter-spacing: -.02em; }
 .hero .sub { font-size: 1.05rem; margin: 10px 0 16px; }
-.puntos { display: flex; flex-wrap: wrap; gap: 8px; }
+.puntos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .puntos span { border: 2px solid var(--c); border-radius: 999px; padding: 4px 12px 4px 8px; font-size: .8rem; display: inline-flex; align-items: center; gap: 6px; transition: transform .2s; }
 .puntos span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
 .puntos span:hover { transform: translateY(-2px); }
-.nueva { background: var(--navy); color: #fff; max-width: none; display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: end; padding: 22px 24px; border-radius: 20px; }
-.nueva h2 { color: var(--verde); font-size: 1.5rem; margin: 0 0 4px; }
-.nueva .sub { color: #b9c7d9; margin: 0; }
-.nueva form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
-.nueva form label { margin: 0; color: #d6e0ee; font-size: .8rem; }
-.nueva input { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 12px; padding: 10px 12px; }
-.nueva input::placeholder { color: #9fb1c8; }
-.nueva input:focus { outline: 2px solid var(--verde); border-color: transparent; }
-.nueva .pri { background: var(--verde); color: var(--navy); font-weight: 700; padding: 11px 18px; border: none; }
-.fichas { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-.ficha { position: relative; overflow: hidden; background: #fff; border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 2px 16px rgba(31,58,95,.08); }
-.ficha::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, #6a3d9a, #c8398f, #1ea5dc, #8dc63f); }
-.ficha h2 { font-size: 1.5rem; }
-.ficha-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.aro { --p: 0; width: 66px; height: 66px; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(var(--verde) calc(var(--p) * 1%), #e6e9ee 0); }
-.aro span { width: 52px; height: 52px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 800; color: var(--navy); font-size: .95rem; }
-.minis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; height: 96px; align-items: end; margin: 16px 0 8px; }
-.mini { position: relative; height: 100%; background: #f1f3f6; border-radius: 10px; overflow: hidden; display: flex; align-items: flex-end; }
-.mini span { width: 100%; height: var(--h); background: linear-gradient(0deg, #8dc63f, #1ea5dc); border-radius: 10px; transform-origin: bottom; animation: crecerY .9s cubic-bezier(.2,.8,.2,1) both; }
-.mini em { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-style: normal; font-size: .72rem; font-weight: 700; color: var(--navy); }
-@keyframes crecerY { from { transform: scaleY(0); } }
-.admin-acciones { margin: 18px 0 4px; }
-.login { max-width: 380px; background: #fff; border-radius: 20px; padding: 26px; box-shadow: 0 2px 16px rgba(31,58,95,.08); margin-top: 18px; }
+.acceso { background: var(--navy); color: #fff; text-align: center; padding: 24px 26px; border-radius: 20px; max-width: 520px; margin: 0 auto; }
+.acceso h2 { color: var(--verde); font-size: 1.5rem; margin: 0 0 4px; }
+.acceso .sub { color: #b9c7d9; margin: 0 0 14px; }
+.pestanas { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.pestanas button { font: inherit; font-size: .9rem; border-radius: 999px; padding: 7px 16px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; cursor: pointer; }
+.pestanas button[aria-selected="true"] { background: var(--verde); color: var(--navy); border-color: var(--verde); font-weight: 700; }
+.acceso form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; text-align: left; }
+.acceso form label { margin: 0; color: #d6e0ee; font-size: .8rem; }
+.acceso input { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 12px; padding: 10px 12px; }
+.acceso input::placeholder { color: #9fb1c8; }
+.acceso input:focus { outline: 2px solid var(--verde); border-color: transparent; }
+.acceso .pri { background: var(--verde); color: var(--navy); font-weight: 700; padding: 11px 18px; border: none; }
+.botones { grid-column: 1 / -1; display: flex; justify-content: center; }
+.error { color: #c0392b; font-size: .85rem; min-height: 1.2em; margin: 8px 0 0; text-align: center; }
+.acceso .error { color: #ffb4a8; }
+.cuenta { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 4px 0 6px; flex-wrap: wrap; }
+.cuenta span { color: #666; font-size: .9rem; }
+.admin-acciones { margin: 18px 0 4px; text-align: center; }
+.login { max-width: 380px; background: #fff; border-radius: 20px; padding: 26px; box-shadow: 0 2px 16px rgba(31,58,95,.08); margin: 18px auto 0; text-align: center; }
 .login h1 { font-size: 2rem; margin: 0; color: var(--navy); }
-.error { color: #c0392b; font-size: .85rem; min-height: 1.2em; margin: 8px 0 0; }
+.login form label { text-align: left; }
 .tabla { overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: 0 2px 16px rgba(31,58,95,.08); margin-top: 14px; }
 .tabla table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .tabla th { background: var(--navy); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
 .tabla td { padding: 10px 12px; border-bottom: 1px solid #eee; white-space: nowrap; }
 .tabla tr:hover td { background: #f7fbef; }
 .tabla .btn { font-size: .78rem; padding: 4px 12px; }
-.ficha .anio-foot { margin: 0; }
-.ficha .btn { margin-top: 10px; }
-@media (max-width: 640px) { .nueva { grid-template-columns: 1fr; } .nueva form { grid-template-columns: 1fr; } }
-/* ---------- centrado y fondo ---------- */
-body { background-color: #fbfbf7;
-  background-image: radial-gradient(rgba(31,58,95,.08) 1px, transparent 1.2px);
-  background-size: 22px 22px; overflow-x: hidden; }
-body::after { content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(40% 35% at 15% 20%, rgba(141,198,63,.22), transparent 70%),
-    radial-gradient(35% 30% at 85% 15%, rgba(30,165,220,.20), transparent 70%),
-    radial-gradient(40% 35% at 80% 85%, rgba(200,57,143,.16), transparent 70%),
-    radial-gradient(35% 30% at 20% 90%, rgba(106,61,154,.14), transparent 70%);
-  animation: deriva 24s ease-in-out infinite alternate; }
-@keyframes deriva { from { transform: translate3d(-2%, -1%, 0) rotate(0deg); } to { transform: translate3d(2%, 2%, 0) rotate(4deg); } }
-.cab, .hero, .login, .anio-foot, .resumen div { text-align: center; }
-.cab h1, .hero h1 { display: block; }
-.hero .puntos, .leyenda, .resumen, .anio-head, .fichas, .anios { justify-content: center; }
-.anio-head { justify-content: center; }
-.nueva { grid-template-columns: 1fr; justify-items: center; text-align: center; max-width: 760px; margin-left: auto; margin-right: auto; }
-.nueva form { width: 100%; max-width: 620px; margin: 0 auto; }
-.nueva form label { text-align: left; }
-.fichas { justify-items: center; }
-.ficha { text-align: center; width: 100%; max-width: 340px; }
-.ficha-top { flex-direction: column; }
-.aro { margin: 0 auto; }
-.ficha .btn { align-self: center; }
-.login { margin-left: auto; margin-right: auto; }
-.login form label { text-align: left; }
-.optativas h3 { text-align: center; }
-.resumen div { min-width: 170px; }
+.cargando { text-align: center; color: #888; font-style: italic; padding: 40px 0; }
+@media (max-width: 640px) { .acceso form { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
@@ -230,7 +192,9 @@ body::after { content: ""; position: fixed; inset: -15%; z-index: -1; pointer-ev
 </dialog>
 
 <script>
-const CLAVE = "plan-medicina-fichas-v1";
+// Dirección del backend (Cloudflare Worker). Cambiala por la tuya después de publicarlo.
+const API = "https://plan-medicina-api.TU-USUARIO.workers.dev";
+
 const APROBACION = 4;
 const COLOR = { c1: "#6a3d9a", c2: "#c8398f", ca: "#1ea5dc", cm: "#8dc63f" };
 const LEYENDA = [["c1", "1° Cuatrimestre"], ["c2", "2° Cuatrimestre"], ["ca", "Materias anuales"], ["cm", "Menos de 1 cuatrimestre"]];
@@ -400,25 +364,75 @@ function lanzarConfeti() {
 
 const $ = s => document.querySelector(s);
 const app = $("#app");
-let perfiles = [];
-let vista = null;
+const TOKEN_KEY = "plan-medicina-sesion";
+
+// Estado de la página
+let token = null;        // sesión de la persona que entró
+let yo = null;           // su perfil: { usuario, nombre, ingreso, datos }
+let cargando = false;
+let vista = null;        // null (acceso) | "ficha" | "admin"
+let pestana = "entrar";  // "entrar" | "crear"
 let editando = null;
+let homeError = "";
+let adminOk = false;
+let adminError = "";
+let adminPass = "";
+let adminUsuarios = [];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = n => n.toFixed(2).replace(".", ",");
-const perfilActual = () => perfiles.find(p => p.id === vista);
 
-function cargar() {
+// ---------- comunicación con el servidor ----------
+async function api(ruta, opciones = {}) {
+  const cabeceras = { "content-type": "application/json", ...(opciones.headers || {}) };
+  if (token) cabeceras.authorization = "Bearer " + token;
+  const r = await fetch(API + ruta, { ...opciones, headers: cabeceras });
+  const data = await r.json().catch(() => null);
+  if (!r.ok) {
+    const err = new Error((data && data.error) || "Algo salió mal.");
+    err.status = r.status;
+    throw err;
+  }
+  return data;
+}
+const mensajeError = e => e.status ? e.message : "No hay conexión con el servidor. Intentá de nuevo.";
+
+function guardarToken(t) {
+  token = t;
+  try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch (e) { /* sin almacenamiento */ }
+}
+
+async function iniciarSesion(ruta, cuerpo) {
   try {
-    const datos = JSON.parse(localStorage.getItem(CLAVE));
-    return Array.isArray(datos) ? datos : [];
-  } catch (e) { return []; }
-}
-function guardar() {
-  try { localStorage.setItem(CLAVE, JSON.stringify(perfiles)); }
-  catch (e) { alert("No se pudo guardar en este navegador."); }
+    const r = await api(ruta, { method: "POST", body: JSON.stringify(cuerpo) });
+    guardarToken(r.token);
+    yo = r.yo;
+    vista = "ficha";
+    homeError = "";
+  } catch (e) {
+    homeError = mensajeError(e);
+  }
+  render();
 }
 
+async function salir() {
+  try { await api("/api/logout", { method: "POST" }); } catch (e) { /* si no hay conexión, igual se cierra aquí */ }
+  guardarToken(null);
+  yo = null;
+  irAInicio();
+}
+
+async function guardarFicha() {
+  try {
+    await api("/api/yo", { method: "PUT", body: JSON.stringify({ datos: yo.datos }) });
+  } catch (e) {
+    alert("No se pudo guardar: " + mensajeError(e));
+  }
+}
+
+const pedirAdmin = () => api("/api/admin/usuarios", { headers: { "x-admin": adminPass } });
+
+// ---------- cálculos ----------
 function resumen(p, anio) {
   const lista = TODAS.filter(x => !anio || x.anio === anio);
   const r = { total: lista.length, apr: 0, reg: 0, cur: 0, notas: [] };
@@ -439,6 +453,9 @@ function cursaAhora(p) {
   if (n > 6) return "ya superó el 6° año";
   return `cursa ${n}° año (estimado)`;
 }
+
+// ---------- vistas ----------
+let ultimoCambio = null;
 
 function pastilla(id, nombre, g, p, opt) {
   const d = p.datos[id] || {};
@@ -480,8 +497,8 @@ function leyenda() {
 function vistaFicha(p) {
   const r = resumen(p);
   return `
-    <button class="btn" data-volver>← Mis fichas</button>
-    <header class="cab" style="margin-top:18px"><h1>${esc(p.nombre)}</h1>
+    <div class="cuenta"><span>Sesión de <b>${esc(p.usuario)}</b></span><button class="btn" data-salir>Cerrar sesión</button></div>
+    <header class="cab" style="text-align:center;margin-top:12px"><h1>${esc(p.nombre)}</h1>
       <p class="sub">Ingresó en ${p.ingreso} · ${cursaAhora(p)}</p></header>
     <div class="resumen">
       <div><b><span data-num="${r.apr}">${r.apr}</span>/${r.total}</b>aprobadas</div>
@@ -490,67 +507,40 @@ function vistaFicha(p) {
       <div><b${r.prom !== null ? ` data-num="${r.prom}" data-dec="2"` : ""}>${r.prom !== null ? fmt(r.prom) : "—"}</b>promedio general</div>
     </div>
     <div class="barra"><span style="width:${porcentaje(r)}%"></span></div>
-    <p class="anio-foot">Tocá una materia para cargar su estado y su nota de cierre.</p>
+    <p class="anio-foot" style="text-align:center">Tocá una materia para cargar su estado y su nota de cierre.</p>
     <div class="anios">${PLAN.map(a => renderAnio(a, p)).join("")}</div>
     ${leyenda()}`;
 }
 
-// Una barra vertical por año, con el avance de cada uno.
-function miniPlan(p) {
-  return PLAN.map(a => {
-    const r = resumen(p, a.anio);
-    const pct = r.total ? Math.round(r.apr / r.total * 100) : 0;
-    return `<div class="mini" title="${a.anio}° año: ${r.apr} de ${r.total}">
-      <span style="--h:${pct}%"></span><em>${a.anio}°</em></div>`;
-  }).join("");
-}
-
-function vistaInicio() {
-  const fichas = perfiles.map(p => {
-    const r = resumen(p);
-    const pct = porcentaje(r);
-    return `<article class="ficha">
-      <button class="ficha-abrir" data-abrir="${p.id}">
-        <div class="ficha-top">
-          <div>
-            <h2>${esc(p.nombre)}</h2>
-            <p class="sub">Ingresó en ${p.ingreso} · ${cursaAhora(p)}</p>
-          </div>
-          <div class="aro" style="--p:${pct}"><span>${pct}%</span></div>
-        </div>
-        <div class="minis">${miniPlan(p)}</div>
-        <p class="anio-foot">${r.apr} de ${r.total} aprobadas${r.prom !== null ? ` · promedio ${fmt(r.prom)}` : ""}</p>
-      </button>
-      <button class="btn" data-borrar="${p.id}">Borrar</button>
-    </article>`;
-  }).join("");
+function vistaAcceso() {
+  const entrar = pestana === "entrar";
   return `
     <section class="hero">
       <h1>PLAN DE ESTUDIOS</h1>
       <p class="sub">Medicina · tu recorrido, año por año</p>
-      <div class="puntos">${LEYENDA.map(([g, t]) => `<span style="--c:${COLOR[g]}">${t}</span>`).join("")}</div>    </section>
-    <section class="nueva">
-      <div>
-        <h2>Nueva ficha</h2>
-        <p class="sub">Tu nombre y el año en que ingresaste.</p>
+      <div class="puntos">${LEYENDA.map(([g, t]) => `<span style="--c:${COLOR[g]}">${t}</span>`).join("")}</div>
+    </section>
+    <section class="acceso">
+      <h2>${entrar ? "Entrar" : "Crear cuenta"}</h2>
+      <p class="sub">${entrar ? "Usuario y contraseña de tu cuenta." : "Elegí un usuario y una contraseña. Vas a usarlos para entrar siempre."}</p>
+      <div class="pestanas" role="tablist">
+        <button type="button" role="tab" data-pestana="entrar" aria-selected="${entrar}">Entrar</button>
+        <button type="button" role="tab" data-pestana="crear" aria-selected="${!entrar}">Crear cuenta</button>
       </div>
-      <form id="form-nueva">
+      <form id="form-entrar" ${entrar ? "" : "hidden"}>
+        <label>Usuario<input name="usuario" required maxlength="30" autocomplete="username"></label>
+        <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+        <div class="botones"><button class="pri" type="submit">Entrar</button></div>
+      </form>
+      <form id="form-crear" ${entrar ? "hidden" : ""}>
+        <label>Usuario<input name="usuario" required maxlength="30" placeholder="ej: ana.perez" autocomplete="username"></label>
+        <label>Contraseña<input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
         <label>Nombre<input name="nombre" required maxlength="40" placeholder="Tu nombre"></label>
         <label>Año de ingreso<input name="ingreso" type="number" min="1990" max="2035" required placeholder="2024"></label>
-        <button class="pri" type="submit">Crear ficha</button>
+        <div class="botones"><button class="pri" type="submit">Crear cuenta</button></div>
       </form>
-    </section>
-    <section class="fichas">${fichas}</section>`;
-}
-
-// Solo guardamos el hash de la contraseña, nunca la contraseña en texto.
-const ADMIN_HASH = "4fe549d89cf2aa073c36879b3d47589c8669373bdccf9a7e6c1db22d6fd8029a";
-let adminOk = false;
-let adminError = "";
-
-async function sha256(texto) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+      <p class="error">${esc(homeError)}</p>
+    </section>`;
 }
 
 function vistaLoginAdmin() {
@@ -562,15 +552,16 @@ function vistaLoginAdmin() {
       <form id="form-admin">
         <label>Contraseña<input type="password" id="admin-pass" required autocomplete="current-password"></label>
         <button class="pri" type="submit">Entrar</button>
-        <p class="error">${adminError}</p>
+        <p class="error">${esc(adminError)}</p>
       </form>
     </section>`;
 }
 
 function vistaAdmin() {
-  const filas = perfiles.map(p => {
+  const filas = adminUsuarios.map(p => {
     const r = resumen(p);
     return `<tr>
+      <td>${esc(p.usuario)}</td>
       <td>${esc(p.nombre)}</td>
       <td>${p.ingreso}</td>
       <td>${cursaAhora(p)}</td>
@@ -579,22 +570,21 @@ function vistaAdmin() {
       <td>${r.cur}</td>
       <td>${r.prom !== null ? fmt(r.prom) : "—"}</td>
       <td>${porcentaje(r)}%</td>
-      <td><button class="btn" data-borrar="${p.id}">Borrar</button></td>
+      <td><button class="btn" data-borrar="${esc(p.usuario)}">Borrar</button></td>
     </tr>`;
   }).join("");
   return `
     <button class="btn" data-volver>← Inicio</button>
-    <header class="cab" style="margin-top:18px"><h1>ADMINISTRACIÓN</h1>
-      <p class="sub">Fichas guardadas en este navegador</p></header>
-    <div class="admin-acciones"><button class="btn" data-demo>Cargar datos de ejemplo</button></div>
+    <header class="cab" style="text-align:center;margin-top:18px"><h1>ADMINISTRACIÓN</h1>
+      <p class="sub">Todos los usuarios y sus promedios</p></header>
+    <div class="admin-acciones"><button class="btn" data-demo>Cargar cuentas de ejemplo</button></div>
     <div class="tabla"><table>
-      <thead><tr><th>Nombre</th><th>Ingreso</th><th>Situación</th><th>Aprobadas</th><th>Regularizadas</th><th>Cursando</th><th>Promedio</th><th>Avance</th><th></th></tr></thead>
-      <tbody>${filas || '<tr><td colspan="9">Sin fichas.</td></tr>'}</tbody>
+      <thead><tr><th>Usuario</th><th>Nombre</th><th>Ingreso</th><th>Situación</th><th>Aprobadas</th><th>Regularizadas</th><th>Cursando</th><th>Promedio</th><th>Avance</th><th></th></tr></thead>
+      <tbody>${filas || '<tr><td colspan="10">Todavía no hay usuarios.</td></tr>'}</tbody>
     </table></div>`;
 }
 
 let vistaMostrada = undefined;
-let ultimoCambio = null;
 let tEntrar = null;
 
 function animarNumeros() {
@@ -613,12 +603,16 @@ function animarNumeros() {
 }
 
 function render() {
-  if (vista && vista !== "admin" && !perfilActual()) vista = null;
+  if (vista === "ficha" && !yo) vista = null;
   const cambio = vista !== vistaMostrada;
   vistaMostrada = vista;
-  app.innerHTML = vista === "admin"
-    ? (adminOk ? vistaAdmin() : vistaLoginAdmin())
-    : vista ? vistaFicha(perfilActual()) : vistaInicio();
+  if (cargando) {
+    app.innerHTML = `<p class="cargando">Cargando…</p>`;
+  } else {
+    app.innerHTML = vista === "admin"
+      ? (adminOk ? vistaAdmin() : vistaLoginAdmin())
+      : vista === "ficha" ? vistaFicha(yo) : vistaAcceso();
+  }
   if (cambio) {
     app.classList.remove("entrar");
     void app.offsetWidth;
@@ -632,13 +626,21 @@ function render() {
   }
 }
 
+function irAInicio() {
+  vista = null;
+  adminOk = false; adminPass = ""; adminError = ""; homeError = "";
+  history.replaceState(null, "", location.pathname);
+  render();
+}
+
+// ---------- edición de materias ----------
 function actualizarNota() {
   $("#ed-nota-wrap").hidden = $("#ed-estado").value !== "aprobada";
 }
 
 function abrirEditor(id) {
   const x = TODAS.find(t => t.id === id);
-  const d = perfilActual().datos[id] || {};
+  const d = yo.datos[id] || {};
   editando = id;
   $("#ed-titulo").textContent = `${x.n} · ${x.anio}° año`;
   $("#ed-opt-wrap").hidden = !x.opt;
@@ -655,7 +657,7 @@ $("#ed-cancel").addEventListener("click", () => $("#ed").close());
 $("#festejo-ok").addEventListener("click", mostrarFestejo);
 $("#ed-form").addEventListener("submit", e => {
   e.preventDefault();
-  const p = perfilActual();
+  const p = yo;
   const est = $("#ed-estado").value;
   const conOpt = !$("#ed-opt-wrap").hidden;
   const opt = $("#ed-opt").value;
@@ -670,7 +672,7 @@ $("#ed-form").addEventListener("submit", e => {
   }
   const antes = snap(p);
   p.datos[editando] = { estado: est, nota, optativa: conOpt ? opt : undefined };
-  guardar();
+  guardarFicha();
   colaFestejos.push(...festejosNuevos(antes, snap(p), p));
   $("#ed").close();
   ultimoCambio = editando;
@@ -679,71 +681,85 @@ $("#ed-form").addEventListener("submit", e => {
   if (colaFestejos.length && $("#festejo").hidden) mostrarFestejo();
 });
 
-app.addEventListener("click", e => {
+// ---------- eventos de la página ----------
+app.addEventListener("click", async e => {
   const t = e.target;
-  const abrir = t.closest("[data-abrir]");
-  if (abrir) { vista = abrir.dataset.abrir; return render(); }
-  if (t.closest("[data-volver]")) {
-    vista = null; adminOk = false; adminError = "";
-    history.replaceState(null, "", location.pathname);
-    return render();
-  }
-  if (t.closest("[data-demo]")) { crearDemo(); return render(); }
+
+  const pest = t.closest("[data-pestana]");
+  if (pest) { pestana = pest.dataset.pestana; homeError = ""; return render(); }
+
+  if (t.closest("[data-salir]")) return salir();
+  if (t.closest("[data-volver]")) return irAInicio();
+  if (t.closest("[data-demo]")) return crearDemo();
+
   const borrar = t.closest("[data-borrar]");
   if (borrar) {
-    const p = perfiles.find(x => x.id === borrar.dataset.borrar);
-    if (p && confirm(`¿Borrar la ficha de ${p.nombre}? No se puede deshacer.`)) {
-      perfiles = perfiles.filter(x => x.id !== p.id);
-      guardar();
-      render();
+    const u = borrar.dataset.borrar;
+    if (confirm(`¿Borrar la cuenta de ${u}? No se puede deshacer.`)) {
+      try {
+        await api(`/api/admin/usuarios/${encodeURIComponent(u)}`, { method: "DELETE", headers: { "x-admin": adminPass } });
+        adminUsuarios = adminUsuarios.filter(x => x.usuario !== u);
+        render();
+      } catch (err) {
+        alert("No se pudo borrar: " + mensajeError(err));
+      }
     }
     return;
   }
+
   const mat = t.closest("button.materia");
   if (mat) return abrirEditor(mat.dataset.id);
 });
 
-app.addEventListener("submit", e => {
-  if (e.target.id === "form-admin") {
-    e.preventDefault();
-    const pass = $("#admin-pass").value;
-    if (!window.crypto || !crypto.subtle) {
-      adminError = "Para entrar, abrí la página desde su dirección https.";
-      return render();
-    }
-    sha256(pass).then(h => {
-      adminOk = h === ADMIN_HASH;
-      adminError = adminOk ? "" : "Contraseña incorrecta.";
-      render();
-    });
-    return;
-  }
-  if (e.target.id !== "form-nueva") return;
+app.addEventListener("submit", async e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  const nombre = String(f.get("nombre")).trim();
-  const ingreso = parseInt(f.get("ingreso"), 10);
-  if (!nombre || !ingreso) return;
-  const nueva = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nombre, ingreso, datos: {} };
-  perfiles.push(nueva);
-  guardar();
-  vista = nueva.id;
-  render();
+  if (e.target.id === "form-admin") {
+    adminPass = $("#admin-pass").value;
+    try {
+      adminUsuarios = await pedirAdmin();
+      adminOk = true;
+      adminError = "";
+    } catch (err) {
+      adminPass = "";
+      adminOk = false;
+      adminError = err.status === 401 ? "Contraseña incorrecta." : mensajeError(err);
+    }
+    return render();
+  }
+  if (e.target.id === "form-entrar") {
+    const f = new FormData(e.target);
+    return iniciarSesion("/api/login", { usuario: f.get("usuario"), password: f.get("password") });
+  }
+  if (e.target.id === "form-crear") {
+    const f = new FormData(e.target);
+    return iniciarSesion("/api/registro", {
+      usuario: f.get("usuario"),
+      password: f.get("password"),
+      nombre: String(f.get("nombre")).trim(),
+      ingreso: parseInt(f.get("ingreso"), 10),
+    });
+  }
 });
 
-// Carga cinco fichas ficticias con avances distintos, para probar el panel.
-function crearDemo() {
+// Carga cuentas ficticias con avances distintos, para probar el panel.
+async function crearDemo() {
   const nombres = ["Lucía Ejemplo", "Sofía Demo", "Martina Prueba", "Camila Ficticia", "Julieta Muestra"];
-  nombres.forEach(nombre => {
+  const usuarios = nombres.map((nombre, i) => {
     const datos = {};
     const avance = 3 + Math.floor(Math.random() * (TODAS.length - 6));
-    TODAS.forEach((x, i) => {
-      if (i < avance) datos[x.id] = { estado: "aprobada", nota: 4 + Math.floor(Math.random() * 7), optativa: x.opt ? elegir(OPTATIVAS) : undefined };
-      else if (i < avance + 2) datos[x.id] = { estado: Math.random() < 0.5 ? "cursando" : "regularizada" };
+    TODAS.forEach((x, k) => {
+      if (k < avance) datos[x.id] = { estado: "aprobada", nota: 4 + Math.floor(Math.random() * 7), optativa: x.opt ? elegir(OPTATIVAS) : undefined };
+      else if (k < avance + 2) datos[x.id] = { estado: Math.random() < 0.5 ? "cursando" : "regularizada" };
     });
-    perfiles.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nombre, ingreso: 2020 + Math.floor(Math.random() * 6), datos });
+    return { usuario: "ejemplo" + (i + 1), nombre, ingreso: 2020 + Math.floor(Math.random() * 6), datos };
   });
-  guardar();
+  try {
+    await api("/api/admin/demo", { method: "POST", headers: { "x-admin": adminPass }, body: JSON.stringify({ usuarios }) });
+    adminUsuarios = await pedirAdmin();
+  } catch (e) {
+    alert("No se pudieron cargar las cuentas de ejemplo: " + mensajeError(e));
+  }
+  render();
 }
 
 // El panel no tiene botón: se abre solo desde la dirección terminada en #admin.
@@ -758,9 +774,26 @@ function leerRuta() {
 }
 window.addEventListener("hashchange", () => { leerRuta(); render(); });
 
-perfiles = cargar();
-leerRuta();
-render();
+// Al abrir la página: si había sesión guardada, se recupera el perfil.
+async function arrancar() {
+  leerRuta();
+  let guardado = null;
+  try { guardado = localStorage.getItem(TOKEN_KEY); } catch (e) { /* sin almacenamiento */ }
+  if (guardado && vista !== "admin") {
+    token = guardado;
+    cargando = true;
+    render();
+    try {
+      yo = await api("/api/yo");
+      vista = "ficha";
+    } catch (e) {
+      guardarToken(null);
+    }
+    cargando = false;
+  }
+  render();
+}
+arrancar();
 </script>
 </body>
 </html>
