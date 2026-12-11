@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de estudios · Medicina</title>
+<style>
+:root { --navy: #1f3a5f; --verde: #8dc63f; --gris: #eeeeee; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #333; background: #fff; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 60px; }
+.cab h1 { color: var(--verde); font-size: clamp(2rem, 5vw, 3rem); margin: 0; letter-spacing: .02em; }
+.sub { color: #888; font-style: italic; margin: 4px 0 18px; }
+.btn, button.pri { font: inherit; font-size: .9rem; border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--navy); background: #fff; color: var(--navy); display: inline-block; }
+button.pri { background: var(--navy); color: #fff; }
+form label { display: block; margin: 10px 0; font-size: .9rem; color: #555; }
+input, select { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+.nueva { background: var(--gris); border-radius: 14px; padding: 16px 20px; max-width: 460px; margin-bottom: 24px; }
+.nueva h2 { margin: 0 0 4px; color: var(--navy); font-size: 1.1rem; }
+.fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.ficha { background: var(--gris); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ficha-abrir { all: unset; cursor: pointer; display: block; }
+.ficha h2 { margin: 0; color: var(--navy); }
+.ficha .sub { margin: 2px 0 10px; }
+.ficha .btn { align-self: flex-start; font-size: .8rem; padding: 5px 12px; }
+.anio-foot { font-size: .85rem; color: #666; margin: 6px 4px 0; }
+.barra { height: 10px; background: #e0e0e0; border-radius: 99px; overflow: hidden; margin: 6px 0; }
+.barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--verde), #1ea5dc); }
+.respaldo { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+.resumen { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 6px; }
+.resumen div { background: var(--gris); border-radius: 14px; padding: 12px 18px; min-width: 150px; font-size: .85rem; color: #666; }
+.resumen b { display: block; font-size: 1.6rem; color: var(--navy); }
+.anios { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 22px; margin-top: 22px; }
+.anio-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.pill-anio { background: var(--navy); color: #fff; border-radius: 999px; padding: 5px 18px; font-weight: 700; font-size: .95rem; }
+.ciclo { color: #888; font-style: italic; font-size: .85rem; }
+.panel { background: var(--gris); border-radius: 14px; padding: 10px 12px; }
+.materia { display: flex; align-items: center; gap: 8px; width: 100%; margin: 6px 0; padding: 6px 12px; border: 2px solid var(--c); border-radius: 999px; background: #fff; color: #333; font: inherit; font-size: .92rem; text-align: left; cursor: pointer; }
+.materia .txt { flex: 1; }
+.materia small { font-size: .72rem; color: #777; }
+.materia .nota { font-size: .95rem; color: var(--navy); }
+.materia .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c); flex: none; }
+.materia.cursando { background: color-mix(in srgb, var(--c) 14%, #fff); }
+.materia.regularizada { background: color-mix(in srgb, var(--c) 30%, #fff); }
+.materia.aprobada { background: var(--c); color: #fff; }
+.materia.aprobada small, .materia.aprobada .nota { color: #fff; }
+.materia.aprobada .dot { background: #fff; }
+.materia.aprobada .txt { text-decoration: line-through; text-decoration-thickness: 2px; }
+.internado { border: 2px solid var(--verde); border-radius: 18px; padding: 6px 8px; margin: 8px 0; background: #fff; }
+.int-titulo { font-weight: 700; padding: 4px 8px 0; font-size: .9rem; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 14px; }
+.leg { border: 2px solid var(--c); border-radius: 999px; padding: 4px 14px; font-size: .85rem; }
+.optativas { background: var(--navy); color: #fff; border-radius: 14px; padding: 16px 22px; }
+.optativas h3 { margin: 0 0 8px; font-size: 1rem; letter-spacing: .04em; }
+.optativas ul { margin: 0; padding-left: 18px; columns: 2; font-size: .85rem; line-height: 1.7; }
+dialog { border: none; border-radius: 16px; padding: 22px 24px; width: min(420px, 92vw); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+dialog h3 { margin: 0 0 8px; color: var(--navy); }
+.acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+@media (max-width: 640px) { .anios { grid-template-columns: 1fr; } .optativas ul { columns: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+
+<dialog id="ed">
+  <form id="ed-form">
+    <h3 id="ed-titulo"></h3>
+    <label id="ed-opt-wrap" hidden>Optativa elegida
+      <select id="ed-opt"></select>
+    </label>
+    <label>Estado
+      <select id="ed-estado">
+        <option value="pendiente">Pendiente</option>
+        <option value="cursando">Cursando</option>
+        <option value="regularizada">Regularizada (cursada aprobada)</option>
+        <option value="aprobada">Aprobada (con nota de cierre)</option>
+      </select>
+    </label>
+    <label id="ed-nota-wrap" hidden>Nota de cierre (de 4 a 10)
+      <input id="ed-nota" type="number" min="4" max="10" step="0.5">
+    </label>
+    <div class="acciones">
+      <button type="button" class="btn" id="ed-cancel">Cancelar</button>
+      <button type="submit" class="pri">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const CLAVE = "plan-medicina-fichas-v1";
+const APROBACION = 4;
+const COLOR = { c1: "#6a3d9a", c2: "#c8398f", ca: "#1ea5dc", cm: "#8dc63f" };
+const LEYENDA = [["c1", "1° Cuatrimestre"], ["c2", "2° Cuatrimestre"], ["ca", "Materias anuales"], ["cm", "Menos de 1 cuatrimestre"]];
+const ESTADO_TXT = { cursando: "Cursando", regularizada: "Regularizada", aprobada: "Aprobada" };
+const OPTATIVAS = [
+  "Medicina Molecular Aplicada",
+  "Cuidados Paliativos",
+  "Trasplante de Órganos y Tejidos",
+  "Trastornos de la Conducta Alimentaria",
+  "Seminarios del Instituto de Investigaciones en Medicina Traslacional",
+  "Inteligencia Artificial en las Ciencias Biomédicas",
+  "Dolor: Fisiopatología, Aspectos Clínicos y Abordaje Terapéutico",
+  "Actualidad en Uso y Consumo de Sustancias"
+];
+
+const m = (n, g) => ({ n, g });
+const OPT = { n: "Materia optativa", g: "cm", opt: true };
+const INTERNADO = {
+  n: "Internado rotatorio", g: "cm",
+  sub: ["Clínica Médica", "Pediatría", "Cirugía", "Ginecología y Obstetricia",
+        "Atención Primaria de la Salud", "Rotación electiva", "Diagnóstico por Imágenes", "Emergentología"]
+};
+
+const PLAN = [
+  { anio: 1, ciclo: "Ciclo básico", items: [
+    m("Bioquímica I", "c1"), m("Anatomía I", "c1"), m("Citología e Histología General", "c1"),
+    m("Bioquímica II", "c2"), m("Anatomía II", "c2"), m("Histología Especial", "c2"), m("Relación Médico Paciente I", "c2"),
+    m("Teología I", "ca"), m("Antropología", "ca")] },
+  { anio: 2, ciclo: "Ciclo básico", items: [
+    m("Fisiología I", "c1"), m("Inmunología", "c1"), m("Bioestadística", "c1"),
+    m("Fisiología II", "c2"), m("Psicología", "c2"), m("Relación Médico Paciente II", "c2"),
+    m("Medicina Celular y Molecular", "ca"), m("Microbiología", "ca"), m("Ética", "ca")] },
+  { anio: 3, ciclo: "Ciclo básico", items: [
+    m("Epidemiología", "c1"), m("Farmacología I", "c1"), m("Teología II", "c1"), m("Genética", "c1"),
+    OPT, m("Fisiopatología", "ca"), m("Anatomía Patológica", "ca")] },
+  { anio: 4, ciclo: "Ciclo clínico", items: [
+    m("Medicina Interna I", "c1"), m("Diagnóstico por Imágenes", "cm"), m("Cirugía", "cm"),
+    m("Otorrinolaringología", "cm"), m("Metodología de la Investigación", "cm"),
+    m("Medicina Interna II", "c2"), m("Toxicología", "cm"), m("Farmacología II", "c2"),
+    m("Urología", "cm"), m("Nutrición", "cm"), OPT, m("Cuestiones de Bioética", "ca")] },
+  { anio: 5, ciclo: "Ciclo clínico", items: [
+    m("Medicina Interna III", "cm"), m("Pediatría", "cm"), m("Ginecología", "cm"),
+    m("Enfermedades Infecciosas", "cm"), m("Traumatología", "cm"), m("Obstetricia", "cm"),
+    m("Medicina Legal", "cm"), m("Psiquiatría", "cm"), m("Oftalmología", "cm"), m("Dermatología", "cm"),
+    m("Atención Primaria de la Salud", "cm"), m("Gestión y Economía de la Salud", "cm"),
+    m("Neurología", "cm"), m("Salud Pública", "cm"), OPT] },
+  { anio: 6, ciclo: "Ciclo clínico", items: [
+    m("Medicina Crítica", "cm"), INTERNADO, m("Seminarios de Bioética", "cm"), OPT] }
+];
+
+function materias() {
+  const out = [];
+  PLAN.forEach(a => a.items.forEach((it, i) => {
+    if (it.sub) it.sub.forEach((s, j) => out.push({ id: `a${a.anio}-${i}-${j}`, n: s, g: it.g, anio: a.anio }));
+    else out.push({ id: `a${a.anio}-${i}`, n: it.n, g: it.g, anio: a.anio, opt: !!it.opt });
+  }));
+  return out;
+}
+const TODAS = materias();
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+let perfiles = [];
+let vista = null;
+let editando = null;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => n.toFixed(2).replace(".", ",");
+const perfilActual = () => perfiles.find(p => p.id === vista);
+
+function cargar() {
+  try {
+    const datos = JSON.parse(localStorage.getItem(CLAVE));
+    return Array.isArray(datos) ? datos : [];
+  } catch (e) { return []; }
+}
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(perfiles)); }
+  catch (e) { alert("No se pudo guardar en este navegador."); }
+}
+
+function resumen(p, anio) {
+  const lista = TODAS.filter(x => !anio || x.anio === anio);
+  const r = { total: lista.length, apr: 0, reg: 0, cur: 0, notas: [] };
+  lista.forEach(x => {
+    const d = p.datos[x.id] || {};
+    if (d.estado === "aprobada") { r.apr++; if (d.nota) r.notas.push(d.nota); }
+    else if (d.estado === "regularizada") r.reg++;
+    else if (d.estado === "cursando") r.cur++;
+  });
+  r.prom = r.notas.length ? r.notas.reduce((a, b) => a + b, 0) / r.notas.length : null;
+  return r;
+}
+const porcentaje = r => r.total ? Math.round(r.apr / r.total * 100) : 0;
+
+function cursaAhora(p) {
+  const n = new Date().getFullYear() - p.ingreso + 1;
+  if (n < 1) return "todavía no empezó";
+  if (n > 6) return "ya superó el 6° año";
+  return `cursa ${n}° año (estimado)`;
+}
+
+function pastilla(id, nombre, g, p, opt) {
+  const d = p.datos[id] || {};
+  const est = d.estado || "pendiente";
+  const titulo = opt && d.optativa ? d.optativa : nombre;
+  return `<button class="materia ${est}" style="--c:${COLOR[g]}" data-id="${id}">
+    <span class="txt">${esc(titulo)}</span>
+    ${ESTADO_TXT[est] ? `<small>${ESTADO_TXT[est]}</small>` : ""}
+    ${est === "aprobada" && d.nota ? `<b class="nota">${fmt(d.nota)}</b>` : ""}
+    <span class="dot"></span>
+  </button>`;
+}
+
+function renderAnio(a, p) {
+  const piezas = a.items.map((it, i) => {
+    if (it.sub) {
+      return `<div class="internado"><div class="int-titulo">${esc(it.n)}</div>${
+        it.sub.map((s, j) => pastilla(`a${a.anio}-${i}-${j}`, s, it.g, p, false)).join("")}</div>`;
+    }
+    return pastilla(`a${a.anio}-${i}`, it.n, it.g, p, !!it.opt);
+  }).join("");
+  const r = resumen(p, a.anio);
+  return `<section class="anio">
+    <div class="anio-head"><span class="pill-anio">${a.anio}° AÑO</span><span class="ciclo">${a.ciclo}</span></div>
+    <div class="panel">${piezas}</div>
+    <div class="anio-foot">${r.apr} de ${r.total} aprobadas${r.prom !== null ? ` · promedio ${fmt(r.prom)}` : ""}</div>
+  </section>`;
+}
+
+function leyenda() {
+  return `<section class="leyenda">
+      ${LEYENDA.map(([g, t]) => `<span class="leg" style="--c:${COLOR[g]}">${t}</span>`).join("")}
+    </section>
+    <section class="optativas"><h3>MATERIAS OPTATIVAS</h3>
+      <ul>${OPTATIVAS.map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+    </section>`;
+}
+
+function vistaFicha(p) {
+  const r = resumen(p);
+  return `
+    <button class="btn" data-volver>← Mis fichas</button>
+    <header class="cab" style="margin-top:18px"><h1>${esc(p.nombre)}</h1>
+      <p class="sub">Ingresó en ${p.ingreso} · ${cursaAhora(p)}</p></header>
+    <div class="resumen">
+      <div><b>${r.apr}/${r.total}</b>aprobadas</div>
+      <div><b>${r.reg}</b>regularizadas</div>
+      <div><b>${r.cur}</b>cursando</div>
+      <div><b>${r.prom !== null ? fmt(r.prom) : "—"}</b>promedio general</div>
+    </div>
+    <div class="barra"><span style="width:${porcentaje(r)}%"></span></div>
+    <p class="anio-foot">Tocá una materia para cargar su estado y su nota de cierre.</p>
+    <div class="anios">${PLAN.map(a => renderAnio(a, p)).join("")}</div>
+    ${leyenda()}`;
+}
+
+function vistaInicio() {
+  const fichas = perfiles.map(p => {
+    const r = resumen(p);
+    return `<article class="ficha">
+      <button class="ficha-abrir" data-abrir="${p.id}">
+        <h2>${esc(p.nombre)}</h2>
+        <p class="sub">Ingresó en ${p.ingreso} · ${cursaAhora(p)}</p>
+        <div class="barra"><span style="width:${porcentaje(r)}%"></span></div>
+        <p class="anio-foot">${r.apr} de ${r.total} aprobadas${r.prom !== null ? ` · promedio ${fmt(r.prom)}` : ""}</p>
+      </button>
+      <button class="btn" data-borrar="${p.id}">Borrar</button>
+    </article>`;
+  }).join("");
+  return `
+    <header class="cab"><h1>PLAN DE ESTUDIOS</h1><p class="sub">Medicina · seguimiento personal</p></header>
+    <section class="nueva">
+      <h2>Nueva ficha</h2>
+      <form id="form-nueva">
+        <label>Nombre<input name="nombre" required maxlength="40"></label>
+        <label>Año de ingreso<input name="ingreso" type="number" min="1990" max="2035" required></label>
+        <button class="pri" type="submit">Crear ficha</button>
+      </form>
+    </section>
+    <section class="fichas">${fichas || '<p class="sub">Todavía no hay fichas.</p>'}</section>
+    <section class="respaldo">
+      <button class="btn" id="exportar">Exportar respaldo</button>
+      <label class="btn">Importar respaldo<input type="file" id="importar" accept="application/json" hidden></label>
+    </section>`;
+}
+
+function render() {
+  if (vista && !perfilActual()) vista = null;
+  app.innerHTML = vista ? vistaFicha(perfilActual()) : vistaInicio();
+  window.scrollTo(0, 0);
+}
+
+function actualizarNota() {
+  $("#ed-nota-wrap").hidden = $("#ed-estado").value !== "aprobada";
+}
+
+function abrirEditor(id) {
+  const x = TODAS.find(t => t.id === id);
+  const d = perfilActual().datos[id] || {};
+  editando = id;
+  $("#ed-titulo").textContent = `${x.n} · ${x.anio}° año`;
+  $("#ed-opt-wrap").hidden = !x.opt;
+  $("#ed-opt").innerHTML = `<option value="">Elegí una…</option>` +
+    OPTATIVAS.map(o => `<option${o === d.optativa ? " selected" : ""}>${esc(o)}</option>`).join("");
+  $("#ed-estado").value = d.estado || "pendiente";
+  $("#ed-nota").value = d.nota ?? "";
+  actualizarNota();
+  $("#ed").showModal();
+}
+
+$("#ed-estado").addEventListener("change", actualizarNota);
+$("#ed-cancel").addEventListener("click", () => $("#ed").close());
+$("#ed-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const p = perfilActual();
+  const est = $("#ed-estado").value;
+  const conOpt = !$("#ed-opt-wrap").hidden;
+  const opt = $("#ed-opt").value;
+  if (conOpt && !opt) { alert("Elegí la optativa."); return; }
+  let nota = null;
+  if (est === "aprobada") {
+    nota = parseFloat($("#ed-nota").value);
+    if (isNaN(nota) || nota < APROBACION || nota > 10) {
+      alert(`Para aprobar, la nota tiene que estar entre ${APROBACION} y 10.`);
+      return;
+    }
+  }
+  p.datos[editando] = { estado: est, nota, optativa: conOpt ? opt : undefined };
+  guardar();
+  $("#ed").close();
+  render();
+});
+
+app.addEventListener("click", e => {
+  const t = e.target;
+  const abrir = t.closest("[data-abrir]");
+  if (abrir) { vista = abrir.dataset.abrir; return render(); }
+  if (t.closest("[data-volver]")) { vista = null; return render(); }
+  const borrar = t.closest("[data-borrar]");
+  if (borrar) {
+    const p = perfiles.find(x => x.id === borrar.dataset.borrar);
+    if (p && confirm(`¿Borrar la ficha de ${p.nombre}? No se puede deshacer.`)) {
+      perfiles = perfiles.filter(x => x.id !== p.id);
+      guardar();
+      render();
+    }
+    return;
+  }
+  const mat = t.closest("button.materia");
+  if (mat) return abrirEditor(mat.dataset.id);
+  if (t.closest("#exportar")) exportar();
+});
+
+app.addEventListener("submit", e => {
+  if (e.target.id !== "form-nueva") return;
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const nombre = String(f.get("nombre")).trim();
+  const ingreso = parseInt(f.get("ingreso"), 10);
+  if (!nombre || !ingreso) return;
+  const nueva = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nombre, ingreso, datos: {} };
+  perfiles.push(nueva);
+  guardar();
+  vista = nueva.id;
+  render();
+});
+
+app.addEventListener("change", e => {
+  if (e.target.id === "importar") importar(e.target.files[0]);
+});
+
+function exportar() {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(perfiles, null, 2)], { type: "application/json" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: "plan-medicina-respaldo.json" });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function importar(archivo) {
+  if (!archivo) return;
+  const lector = new FileReader();
+  lector.onload = () => {
+    try {
+      const nuevas = JSON.parse(lector.result);
+      if (!Array.isArray(nuevas)) throw new Error("formato");
+      const ids = new Set(perfiles.map(p => p.id));
+      perfiles = perfiles.concat(nuevas.filter(p => p && p.id && p.nombre && !ids.has(p.id)));
+      guardar();
+      render();
+      alert("Respaldo importado.");
+    } catch (err) {
+      alert("El archivo no es un respaldo válido.");
+    }
+  };
+  lector.readAsText(archivo);
+}
+
+perfiles = cargar();
+render();
+</script>
+</body>
+</html>
