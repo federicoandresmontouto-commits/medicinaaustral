@@ -158,6 +158,34 @@ h1, h2, .resumen b, .pill-anio, .aro span { font-family: "Bricolage Grotesque", 
 .ficha .anio-foot { margin: 0; }
 .ficha .btn { margin-top: 10px; }
 @media (max-width: 640px) { .nueva { grid-template-columns: 1fr; } .nueva form { grid-template-columns: 1fr; } }
+/* ---------- centrado y fondo ---------- */
+body { background-color: #fbfbf7;
+  background-image: radial-gradient(rgba(31,58,95,.08) 1px, transparent 1.2px);
+  background-size: 22px 22px; overflow-x: hidden; }
+body::after { content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 15% 20%, rgba(141,198,63,.22), transparent 70%),
+    radial-gradient(35% 30% at 85% 15%, rgba(30,165,220,.20), transparent 70%),
+    radial-gradient(40% 35% at 80% 85%, rgba(200,57,143,.16), transparent 70%),
+    radial-gradient(35% 30% at 20% 90%, rgba(106,61,154,.14), transparent 70%);
+  animation: deriva 24s ease-in-out infinite alternate; }
+@keyframes deriva { from { transform: translate3d(-2%, -1%, 0) rotate(0deg); } to { transform: translate3d(2%, 2%, 0) rotate(4deg); } }
+.cab, .hero, .login, .anio-foot, .resumen div { text-align: center; }
+.cab h1, .hero h1 { display: block; }
+.hero .puntos, .leyenda, .resumen, .anio-head, .fichas, .anios { justify-content: center; }
+.anio-head { justify-content: center; }
+.nueva { grid-template-columns: 1fr; justify-items: center; text-align: center; max-width: 760px; margin-left: auto; margin-right: auto; }
+.nueva form { width: 100%; max-width: 620px; margin: 0 auto; }
+.nueva form label { text-align: left; }
+.fichas { justify-items: center; }
+.ficha { text-align: center; width: 100%; max-width: 340px; }
+.ficha-top { flex-direction: column; }
+.aro { margin: 0 auto; }
+.ficha .btn { align-self: center; }
+.login { margin-left: auto; margin-right: auto; }
+.login form label { text-align: left; }
+.optativas h3 { text-align: center; }
+.resumen div { min-width: 170px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
@@ -500,9 +528,7 @@ function vistaInicio() {
     <section class="hero">
       <h1>PLAN DE ESTUDIOS</h1>
       <p class="sub">Medicina · tu recorrido, año por año</p>
-      <div class="puntos">${LEYENDA.map(([g, t]) => `<span style="--c:${COLOR[g]}">${t}</span>`).join("")}</div>
-      <p><button class="btn" data-admin>Panel de administrador</button></p>
-    </section>
+      <div class="puntos">${LEYENDA.map(([g, t]) => `<span style="--c:${COLOR[g]}">${t}</span>`).join("")}</div>    </section>
     <section class="nueva">
       <div>
         <h2>Nueva ficha</h2>
@@ -657,8 +683,11 @@ app.addEventListener("click", e => {
   const t = e.target;
   const abrir = t.closest("[data-abrir]");
   if (abrir) { vista = abrir.dataset.abrir; return render(); }
-  if (t.closest("[data-volver]")) { vista = null; adminOk = false; adminError = ""; return render(); }
-  if (t.closest("[data-admin]")) { vista = "admin"; return render(); }
+  if (t.closest("[data-volver]")) {
+    vista = null; adminOk = false; adminError = "";
+    history.replaceState(null, "", location.pathname);
+    return render();
+  }
   if (t.closest("[data-demo]")) { crearDemo(); return render(); }
   const borrar = t.closest("[data-borrar]");
   if (borrar) {
@@ -717,7 +746,20 @@ function crearDemo() {
   guardar();
 }
 
+// El panel no tiene botón: se abre solo desde la dirección terminada en #admin.
+function leerRuta() {
+  if (location.hash === "#admin") {
+    vista = "admin";
+  } else if (vista === "admin") {
+    vista = null;
+    adminOk = false;
+    adminError = "";
+  }
+}
+window.addEventListener("hashchange", () => { leerRuta(); render(); });
+
 perfiles = cargar();
+leerRuta();
 render();
 </script>
 </body>
