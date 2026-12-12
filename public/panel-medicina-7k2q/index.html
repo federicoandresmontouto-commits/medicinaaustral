@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de administrador · Medicina</title>
+<link rel="icon" type="image/png" href="../logo-austral.png">
+<style>
+:root{--verde:#7BB541;--verde-osc:#4F8A1E;--verde-claro:#EEF7E2;--navy:#1B2F5B;--texto:#2b2b2b;--gris:#7a7a7a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;color:var(--texto);background:linear-gradient(180deg,#F5FAEE 0%,#E7F3D7 100%);min-height:100vh;padding:28px 20px}
+main{max-width:900px;margin:0 auto}
+h1{margin:0;color:var(--navy);font-size:26px}
+.sub{color:var(--gris);font-size:14px;margin:6px 0 18px}
+.caja{background:#fff;border-radius:18px;box-shadow:0 12px 28px rgba(27,47,91,.08);padding:24px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;padding:12px 14px;border:1.5px solid #cfe5b3;border-radius:12px;font:inherit;font-size:16px}
+button{padding:12px 20px;border:none;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:var(--verde-osc)}
+.err{color:#A33;font-size:14px;margin:10px 0 0;min-height:18px}
+.barra-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.resumen{font-size:14px;color:var(--gris)}
+details{background:#fff;border:1px solid #e4ecd6;border-radius:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(27,47,91,.05)}
+summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;flex-wrap:wrap;list-style:none}
+summary::-webkit-details-marker{display:none}
+.nom{font-weight:700;color:var(--navy);flex:1 1 200px;font-size:16px}
+.st{font-size:13px;color:var(--gris)}
+.pr{font-size:16px;font-weight:700;color:var(--verde-osc)}
+ul{list-style:none;margin:0;padding:4px 18px 14px}
+li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-top:1px solid #edf3e4}
+li span:last-child{color:var(--gris);white-space:nowrap}
+.vacio{color:var(--gris);font-size:14px;padding:12px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Panel de administrador</h1>
+  <p class="sub">Medicina · Universidad Austral. Quién cargó notas, sus promedios y sus materias.</p>
+
+  <section class="caja" id="entrada">
+    <form id="formClave" autocomplete="off">
+      <input id="clave" type="password" placeholder="Clave de administrador" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p class="err" id="errClave" aria-live="polite"></p>
+  </section>
+
+  <section id="area" hidden>
+    <div class="barra-top">
+      <span class="resumen" id="resumen"></span>
+      <button id="actualizar" type="button">Actualizar</button>
+    </div>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<script src="../plan.js"></script>
+<script>
+(function(){
+"use strict";
+const P = window.PLAN_MEDICINA;
+const MATERIAS = P.MATERIAS;
+const TOTAL = P.TOTAL;
+const ANIO_NOMBRE = P.ANIO_NOMBRE;
+let clave = null;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const coma = n => n.toFixed(2).replace(".", ",");
+
+async function listar(c){
+  const r = await fetch("/api/admin/listar", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({clave: c})});
+  let j = {};
+  try{ j = await r.json(); }catch(e){}
+  if(!r.ok) throw Object.assign(new Error(j.error || "No se pudo cargar."), {status: r.status});
+  return j.alumnos || [];
+}
+
+function promedio(subs){
+  let suma = 0, n = 0;
+  MATERIAS.forEach(m => {
+    const s = subs[m.id];
+    if(s && s.estado === "aprobada" && typeof s.nota === "number"){ suma += s.nota; n++; }
+  });
+  return n ? suma / n : null;
+}
+
+function pintar(alumnos){
+  const lista = document.getElementById("lista");
+  alumnos = alumnos.slice().sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
+  document.getElementById("resumen").textContent = alumnos.length + " alumno" + (alumnos.length === 1 ? "" : "s") + " con notas cargadas";
+  if(!alumnos.length){ lista.innerHTML = '<p class="vacio">Todavía no cargó notas nadie.</p>'; return; }
+  lista.innerHTML = alumnos.map(al => {
+    const subs = al.subs || {};
+    const aprob = MATERIAS.filter(m => subs[m.id] && subs[m.id].estado === "aprobada").length;
+    const pr = promedio(subs);
+    const f = new Date(al.actualizado);
+    const cuando = isNaN(f.getTime()) ? "sin fecha" : f.toLocaleString("es-AR");
+    const filas = MATERIAS.filter(m => subs[m.id] && subs[m.id].estado !== "pendiente").map(m => {
+      const s = subs[m.id];
+      const nombre = s.nombre || m.nombreBase;
+      const estado = s.estado === "aprobada" ? "Aprobada" : "Cursando";
+      const nota = typeof s.nota === "number" ? "Nota " + s.nota : "Sin nota";
+      return '<li><span>' + esc(ANIO_NOMBRE[m.anio]) + ' · ' + esc(nombre) + '</span><span>' + estado + ' · ' + nota + '</span></li>';
+    }).join("");
+    return '<details><summary>' +
+      '<span class="nom">' + esc(al.nombre) + '</span>' +
+      '<span class="st">Última carga: ' + esc(cuando) + '</span>' +
+      '<span class="st">Aprobadas: ' + aprob + ' de ' + TOTAL + '</span>' +
+      '<span class="pr">Promedio ' + (pr === null ? "-" : coma(pr)) + '</span>' +
+      '</summary><ul>' + (filas || '<li><span>Sin materias cargadas</span><span></span></li>') + '</ul></details>';
+  }).join("");
+}
+
+async function cargar(c){
+  const err = document.getElementById("errClave");
+  try{
+    const alumnos = await listar(c);
+    clave = c;
+    err.textContent = "";
+    document.getElementById("entrada").hidden = true;
+    document.getElementById("area").hidden = false;
+    pintar(alumnos);
+  }catch(e){
+    err.textContent = e.status === 401 ? "Clave incorrecta." : e.message;
+  }
+}
+
+document.getElementById("formClave").addEventListener("submit", ev => {
+  ev.preventDefault();
+  cargar(document.getElementById("clave").value);
+});
+document.getElementById("actualizar").addEventListener("click", async () => {
+  if(!clave) return;
+  try{ pintar(await listar(clave)); }
+  catch(e){ document.getElementById("resumen").textContent = e.message; }
+});
+})();
+</script>
+</body>
+</html>
