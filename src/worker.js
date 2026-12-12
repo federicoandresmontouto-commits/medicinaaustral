@@ -130,11 +130,24 @@ async function listar(body, env) {
     const res = await env.ALUMNOS.list({ prefix: "alumno:", cursor });
     for (const k of res.keys) {
       const reg = await env.ALUMNOS.get(k.name, "json");
-      if (reg) alumnos.push({ nombre: reg.nombre, subs: reg.subs || {}, actualizado: reg.actualizado });
+      if (reg) alumnos.push({ k: k.name, nombre: reg.nombre, subs: reg.subs || {}, actualizado: reg.actualizado });
     }
     cursor = res.list_complete ? undefined : res.cursor;
   } while (cursor);
   return json({ alumnos });
+}
+
+// Borra una cuenta (sus notas y su PIN). Solo el administrador puede hacerlo.
+async function borrar(body, env) {
+  if (!env.ADMIN_CLAVE || !igual(String(body.clave || ""), String(env.ADMIN_CLAVE))) {
+    return json({ error: "Clave incorrecta." }, 401);
+  }
+  const k = String(body.k || "");
+  if (!k.startsWith("alumno:")) return json({ error: "Cuenta inválida." }, 400);
+  const reg = await env.ALUMNOS.get(k, "json");
+  if (!reg) return json({ error: "Esa cuenta ya no existe." }, 404);
+  await env.ALUMNOS.delete(k);
+  return json({ ok: true });
 }
 
 async function api(request, env, url) {
@@ -146,6 +159,7 @@ async function api(request, env, url) {
   if (url.pathname === "/api/alumno/entrar") return entrar(body, env);
   if (url.pathname === "/api/alumno/guardar") return guardar(body, env);
   if (url.pathname === "/api/admin/listar") return listar(body, env);
+  if (url.pathname === "/api/admin/borrar") return borrar(body, env);
   return json({ error: "No existe." }, 404);
 }
 

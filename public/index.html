@@ -35,14 +35,14 @@ button:hover{background:var(--verde);color:#fff}
 button:active{transform:scale(.96)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d6ecb8;outline-offset:2px}
 
-header.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 40px 18px;flex-wrap:wrap;animation:caer .7s var(--ease) both}
-.marca{display:flex;align-items:center;gap:20px;min-width:0}
-img.logo{height:84px;width:84px;background:#fff;object-fit:contain;padding:6px;border-radius:12px;box-shadow:0 8px 22px rgba(27,47,91,.12);flex:0 0 auto}
-.eyebrow{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gris);font-weight:600}
-.titulo h1{margin:2px 0 0;color:var(--verde-osc);font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;font-size:38px;font-weight:700;letter-spacing:-.8px;line-height:1.05}
-.uni{font-size:14px;color:var(--navy);font-weight:600;margin-top:4px}
-.saludo{padding:6px 0 0;color:var(--navy);font-size:14px;font-weight:600;min-height:24px}
-.acciones{display:flex;gap:8px;flex-wrap:wrap}
+header.top{padding:28px 40px 4px;animation:caer .7s var(--ease) both}
+.marca{display:flex;align-items:center;gap:18px;min-width:0}
+img.logo{height:64px;width:64px;background:#fff;object-fit:contain;padding:5px;border-radius:12px;box-shadow:0 6px 16px rgba(27,47,91,.12);flex:0 0 auto}
+.titulo h1{margin:0;color:var(--navy);font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;font-size:34px;font-weight:700;letter-spacing:-.6px;line-height:1.1}
+.uni{font-size:14px;color:var(--gris);margin-top:4px}
+.saludo{font-size:14px;color:var(--verde-osc);font-weight:600;margin-top:6px;min-height:20px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid rgba(27,47,91,.1)}
+.acciones button{font-size:13px;padding:6px 14px}
 .btn-pdf{background:var(--verde);color:#fff;border-color:var(--verde)}
 .btn-pdf:hover{background:var(--verde-osc);border-color:var(--verde-osc);color:#fff}
 
@@ -166,19 +166,18 @@ input[type=file]{display:none}
   <div class="marca">
     <img class="logo" src="logo-austral.png" alt="Universidad Austral">
     <div class="titulo">
-      <div class="eyebrow">Carrera de</div>
-      <h1>Medicina</h1>
-      <div class="uni">Universidad Austral</div>
+      <h1>Mi carrera de Medicina</h1>
+      <div class="uni">Universidad Austral · Seguimiento de materias</div>
       <div id="saludo" class="saludo"></div>
     </div>
   </div>
-  <div class="acciones">
+  <nav class="acciones" aria-label="Acciones">
     <button id="btnPdf" class="btn-pdf" type="button">Exportar PDF</button>
     <button id="btnExportar" type="button">Exportar datos</button>
     <button id="btnImportar" type="button">Importar</button>
     <input id="archivo" type="file" accept="application/json">
     <button id="btnReset" type="button">Reiniciar</button>
-  </div>
+  </nav>
 </header>
 
 <section class="stats">
@@ -228,8 +227,8 @@ input[type=file]{display:none}
 </section>
 
 <footer>
-  Tus notas se guardan en la base de la carrera y en este navegador. Usá <b>Exportar datos</b> para llevar una copia (archivo .json).
-  Carrera según el plan de estudios 2024 de la Universidad Austral.
+  Las notas se guardan en la base de la carrera y en este navegador. Usá <b>Exportar datos</b> para llevar una copia en un archivo .json.
+  <br>Carrera según el plan de estudios 2024 de la Universidad Austral.
 </footer>
 
 <div id="festejo" class="festejo" role="status" aria-live="polite">
