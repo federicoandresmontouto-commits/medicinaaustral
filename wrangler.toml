@@ -1,4 +1,4 @@
-name = "medicina-austral"
+name = "medicinaaustral"
 main = "src/worker.js"
 compatibility_date = "2025-01-01"
 
@@ -12,7 +12,7 @@ binding = "ASSETS"
 # y pegá acá el id que te devuelve.
 [[kv_namespaces]]
 binding = "ALUMNOS"
-id = "REEMPLAZAR-CON-EL-ID-DEL-KV"
+id = "8fe5fe9cba4245c7a6b818f16516ce1b"
 
 # La clave del administrador NO va en este archivo. Cargala con:
 #   npx wrangler secret put ADMIN_CLAVE
