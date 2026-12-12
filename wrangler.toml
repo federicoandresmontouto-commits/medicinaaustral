@@ -1,0 +1,18 @@
+name = "medicina-austral"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+# La página (index.html y el logo) sale de la carpeta public/.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Base de datos de las notas. Creala con:
+#   npx wrangler kv namespace create ALUMNOS
+# y pegá acá el id que te devuelve.
+[[kv_namespaces]]
+binding = "ALUMNOS"
+id = "REEMPLAZAR-CON-EL-ID-DEL-KV"
+
+# La clave del administrador NO va en este archivo. Cargala con:
+#   npx wrangler secret put ADMIN_CLAVE
